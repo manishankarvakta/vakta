@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Plugin {
+  id              Int      @id @default(autoincrement())
+  name            String
+  tagline         String   @default("")
+  description     String   @default("")
+  price           String   @default("৳0")
+  original_price  String   @default("৳0")
+  badge           String   @default("New")
+  badge_color     String   @default("bg-primary text-primary-foreground")
+  icon            String   @default("🔌")
+  image_url       String?
+  zip_url         String?
+  stars           Int      @default(5)
+  sales           String   @default("0+")
+  version         String   @default("v1.0.0")
+  features        String[] @default([])
+  tech_specs      String[] @default([])
+  created_at      DateTime @default(now())
+
+  @@map("plugins")
+}
+
+model Profile {
+  id         Int      @id @default(autoincrement())
+  user_id    String   @unique
+  full_name  String?
+  email      String?
+  phone      String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model Order {
+  id             Int      @id @default(autoincrement())
+  user_id        String
+  plugin_name    String
+  amount         String   @default("0")
+  transaction_id String?
+  payment_method String?
+  status         String   @default("pending")
+  created_at     DateTime @default(now())
+
+  @@map("orders")
+}
+
+model Blog {
+  id         Int      @id @default(autoincrement())
+  title      String
+  excerpt    String
+  content    String
+  category   String
+  read_time  String
+  image_url  String
+  author     String   @default("Raju Samadder")
+  created_at DateTime @default(now())
+
+  @@map("blogs")
+}

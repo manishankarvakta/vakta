@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode - Fresh & Modern */
+    --background: 40 21% 89%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 168 80% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 40%;
+
+    --accent: 168 80% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 92%;
+    --ring: 168 80% 38%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens - Light mode */
+    --gradient-primary: linear-gradient(135deg, hsl(168 80% 38%), hsl(185 75% 35%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 20% 97%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 20% 97%) 0%, hsl(220 25% 94%) 100%);
+    --glow-primary: 0 4px 20px hsl(168 80% 38% / 0.25);
+    --glow-soft: 0 8px 40px hsl(168 80% 38% / 0.15);
+    --shadow-card: 0 4px 24px -4px hsl(220 25% 10% / 0.08);
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-bengali: 'Space Grotesk', sans-serif;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 174 72% 56%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 174 72% 56%;
+    --accent-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 18%;
+    --input: 222 47% 15%;
+    --ring: 174 72% 56%;
+
+    /* Custom tokens for dark mode */
+    --gradient-primary: linear-gradient(135deg, hsl(174 72% 56%), hsl(190 80% 45%));
+    --gradient-card: linear-gradient(145deg, hsl(222 47% 10%), hsl(222 47% 8%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 4%) 100%);
+    --glow-primary: 0 0 40px hsl(174 72% 56% / 0.3);
+    --glow-soft: 0 0 60px hsl(174 72% 56% / 0.15);
+    --shadow-card: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  /* GPU acceleration for smooth animations on all devices */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  /* Optimize touch scrolling on mobile */
+  @media (max-width: 768px) {
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Force GPU acceleration for animated elements */
+    .motion-safe {
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Logo gradient - website colors with whitish vibe */
+  .logo-gradient {
+    background: linear-gradient(90deg,
+        hsl(174, 72%, 56%),
+        hsl(180, 80%, 70%),
+        hsl(200, 90%, 80%),
+        hsl(174, 72%, 56%));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logo-shift 4s ease-in-out infinite;
+  }
+
+  /* RGB animated text */
+  .rgb-text {
+    background: linear-gradient(90deg,
+        hsl(0, 100%, 60%),
+        hsl(60, 100%, 60%),
+        hsl(120, 100%, 60%),
+        hsl(180, 100%, 60%),
+        hsl(240, 100%, 60%),
+        hsl(300, 100%, 60%),
+        hsl(360, 100%, 60%));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rgb-shift 3s linear infinite;
+  }
+
+  .glow-box {
+    box-shadow: var(--glow-primary);
+  }
+
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  /* Ensure no underlines inside code showcase (some browsers/extensions can auto-underline) */
+  .code-no-underline,
+  .code-no-underline * {
+    text-decoration: none !important;
+    text-decoration-line: none !important;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px hsl(174 72% 56% / 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px hsl(174 72% 56% / 0.5);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes rgb-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes logo-shift {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Social icon buttons ── */
+.social-btn {
+  position: relative;
+  background: #ece9e2;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.10);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.68,-0.55,0.265,1.55);
+  text-decoration: none;
+  color: #555;
+  flex-shrink: 0;
+}
+.social-btn:hover { color: #fff; }
+
+.social-tip {
+  position: absolute;
+  top: 0;
+  font-size: 12px;
+  font-family: 'Instrument Serif', serif;
+  background: #fff;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 5px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: all 0.28s cubic-bezier(0.68,-0.55,0.265,1.55);
+}
+.social-tip::before {
+  position: absolute;
+  content: "";
+  height: 8px; width: 8px;
+  background: #fff;
+  bottom: -3px; left: 50%;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.28s cubic-bezier(0.68,-0.55,0.265,1.55);
+}
+.social-btn:hover .social-tip {
+  top: -40px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.social-facebook:hover, .social-facebook:hover .social-tip, .social-facebook:hover .social-tip::before { background:#1877f2; }
+.social-instagram:hover, .social-instagram:hover .social-tip, .social-instagram:hover .social-tip::before { background:#e4405f; }
+.social-whatsapp:hover, .social-whatsapp:hover .social-tip, .social-whatsapp:hover .social-tip::before { background:#25d366; }
+.social-github:hover, .social-github:hover .social-tip, .social-github:hover .social-tip::before { background:#1f1f1f; }
+.social-linkedin:hover, .social-linkedin:hover .social-tip, .social-linkedin:hover .social-tip::before { background:#0A66C2; }
+.social-x:hover, .social-x:hover .social-tip, .social-x:hover .social-tip::before { background:#000000; }
+
+
+/* ── Contact form placeholder smaller ── */
+#contact input::placeholder,
+#contact textarea::placeholder {
+  font-size: 13px;
+}

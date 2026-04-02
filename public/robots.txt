@@ -1,0 +1,19 @@
+# Robots.txt for PNS Code - Raju Samadder Portfolio
+# Optimized for Google, Bing, and Social Media bots
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /verify-email
+Disallow: /admin
+
+# Host
+Host: https://pnscode.com
+
+# Sitemap Index
+Sitemap: https://pnscode.com/sitemap_index.xml
+
+# Prevent crawlers from indexing specific assets we don't want (optional)
+# Disallow: /private-assets/
